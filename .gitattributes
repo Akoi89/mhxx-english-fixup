@@ -1,0 +1,4 @@
+*.bat text eol=crlf
+*.xdelta binary
+*.exe binary
+*.md text eol=lf

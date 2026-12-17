@@ -1,0 +1,85 @@
+MHXX English patch V3.1 (No Crossplay), fix-up 1
+=================================================
+
+These patches make a replacement for klark231's MHXXFinalPatchV3.1(NoCrossplay).cia. Don't install
+that one as well; the fixed CIA already contains everything it had: English text, textures and the
+official update v4.8.0 (Ver. 1.4.0).
+
+Making the CIA
+--------------
+Before you start, the Japanese base game and Capcom's official update (title 0004000E00197100, v4.8.0, shown as
+Ver. 1.4.0 in game) must already be installed on your 3DS. Extract the download first, and keep
+apply_patches.bat, xdelta3.exe and both .xdelta files together in the patches folder. The .bat is Windows only.
+
+The source is your own dump of the official update (CTR-U-AGQJ, v4.8.0): dump it ENCRYPTED with GodMode9
+using Build CIA (legit), not Build CIA (standard), which decrypts while it builds. Then decrypt it on the PC
+with Batch CIA 3DS Decryptor. GodMode9's own "decrypt" or "trim" give a file of the right size with different bytes, and the patch fails on it; decrypting that file
+again on the PC doesn't fix it. A matching file size proves nothing.
+
+Easy way: drag the decrypted update onto patches\apply_patches.bat and pick 60 or 30 fps.
+
+By hand: open a command prompt in the patches folder, then run
+  xdelta3 -d -s "<your decrypted update>.cia" official_v4.8.0_to_fixup1_60fps.xdelta MHXX_English_V3.1_fixup1_60fps.cia
+For the 30 fps file, use official_v4.8.0_to_fixup1_30fps.xdelta and name the output
+MHXX_English_V3.1_fixup1_30fps.cia.
+
+Pick one:
+  MHXX_English_V3.1_fixup1_60fps.cia   runs at 60 fps, same as klark231's patch
+  MHXX_English_V3.1_fixup1_30fps.cia   runs at 30 fps, as Capcom shipped it
+
+The result must match the SHA-256 below. To check it, in PowerShell run
+  Get-FileHash MHXX_English_V3.1_fixup1_60fps.cia
+(SHA256 is the default), or in cmd run
+  certutil -hashfile MHXX_English_V3.1_fixup1_60fps.cia SHA256
+If xdelta says "target window checksum mismatch", the source isn't that exact file (or was dumped the wrong way).
+
+SHA-256 of the output
+  60fps  9209e71fe223dbc12749ef1bfc80038b7c5d72905694e0979c5384ac52d4bad1
+  30fps  c94554a65851e8bcdc6a17d4777f71c446b95d5381f0f20422e653476a8e2697
+
+Install it like any update CIA (FBI on a 3DS, or File > Install CIA in Azahar/Citra).
+If klark231's patch or the other fps version is already installed, installing this one replaces it.
+Your save isn't touched. To change frame rate later, make and install the other one.
+
+It's update title 0004000E00197100, version v4224, unencrypted, for the Japanese
+Monster Hunter Double Cross (0004000000197100).
+
+
+Event quests and event Palicoes: built in
+-----------------------------------------
+Nothing to do. Start the game and:
+  - Capcom's 180 Japanese event quests (in English) plus the 4 that only came out on Switch are at
+    the Hunters Hub quest counter > choose a rank > Event. Each rank shows the event quests of that
+    rank you have unlocked. Prowler quests need Prowler mode (Palico Board).
+  - Up to 50 event Palicoes are in the Palico Scout's list: Palico Ranch > Meowstress > Hire a Special
+    Palico. Hire the ones you want when you have room.
+
+
+The 6 item packs (optional)
+---------------------------
+The downloadable item packs (MHGU Honey Set, Hunter Support Set, Summit Cheer Set, Summit Memorial
+Set, Switch Launch Pack, Rookie Boost Set) have to be written into your save once. Use either:
+
+  On a 3DS: MHXX_Item_Pack_Installer.3dsx. Copy it to the SD card's /3ds/ folder, start it from the
+  Homebrew Launcher and press A. It backs up your save to /3ds/MHXX_Item_Pack_Installer/backups/
+  first and checks everything it writes.
+
+  On a PC or phone: MHXX_Item_Pack_Installer.html. Open it in any browser (works offline, uploads
+  nothing), pick your save's "system" and "system_backup", press Run, and put the downloaded files
+  back. Save location in Azahar/Citra (close the emulator first):
+    <emulator user folder>\sdmc\Nintendo 3DS\<id>\<id>\extdata\00000000\00001971\user\
+  On a 3DS without the Homebrew Launcher app, back up MHXX's extra data with Checkpoint, patch the
+  backup's two files, and restore it.
+
+Then claim them in game: Your House > Housekeeper > Downloadable Content > Claim Items.
+Your save then also keeps its own copy of the event quests.
+
+
+Claim Extras (title menu)
+-------------------------
+New Game > Claim Extras gives the bonuses that used to need save data from five other games (Monster
+Hunter Stories, the demo, Poka Poka Airou Village DX, Monster Hunter 4 Ultimate, USJ Real Pack). With
+these CIAs it works without them: items, zenny, points, guild card titles and extras from the
+Housekeeper (Claim Bonuses), and the Palicoes Sunsnug and Caligold from a Palico Scout. Once only.
+
+What changed versus klark231's file: see docs/AUDIT_REPORT.md in the GitHub repo.
