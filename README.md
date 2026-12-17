@@ -6,28 +6,38 @@ and event Palicoes are built in. What I changed and why is in [docs/AUDIT_REPORT
 
 ## What you get
 
-Two xdelta patches, one per frame rate. Each turns your own decrypted dump of Capcom's official update
-(CTR-U-AGQJ, v4.8.0) into the fixed English update CIA. You only need one. The CIAs aren't distributed;
-the table lets you check what the patch produced.
+The fixed English update as a CIA, one per frame rate, ready to install. If you'd rather build it yourself, two
+xdelta patches turn your own decrypted dump of Capcom's official update (CTR-U-AGQJ, v4.8.0) into the same
+file. Either way you only need one frame rate, and the table lets you check the file you end up with.
 
 | File | Size | SHA-256 |
 |---|---:|---|
 | `patches/official_v4.8.0_to_fixup1_60fps.xdelta` | 17,296,115 | 0ace6be1b7297c4f7adb645e09b57e2e034828fb974abd1349acb5509fba1790 |
 | `patches/official_v4.8.0_to_fixup1_30fps.xdelta` | 17,242,291 | 96c95fb22ee2a5abfe75e55e8e73b8df09af4ed446433036c7d4ac819101a1d2 |
-| `MHXX_English_V3.1_fixup1_60fps.cia` (the output, 60 fps as klark231's) | 40,252,352 | 9209e71fe223dbc12749ef1bfc80038b7c5d72905694e0979c5384ac52d4bad1 |
-| `MHXX_English_V3.1_fixup1_30fps.cia` (the output, 30 fps as Capcom shipped it) | 40,252,352 | c94554a65851e8bcdc6a17d4777f71c446b95d5381f0f20422e653476a8e2697 |
+| `MHXX_English_V3.1_fixup1_60fps.cia` (ready to install, 60 fps as klark231's) | 40,252,352 | 9209e71fe223dbc12749ef1bfc80038b7c5d72905694e0979c5384ac52d4bad1 |
+| `MHXX_English_V3.1_fixup1_30fps.cia` (ready to install, 30 fps as Capcom shipped it) | 40,252,352 | c94554a65851e8bcdc6a17d4777f71c446b95d5381f0f20422e653476a8e2697 |
 
 The patches folder also holds `apply_patches.bat` and `xdelta3.exe` (3.2.0, Apache License 2.0, notice in
 `XDELTA3-NOTICE.txt`). The optional item-pack installers, `MHXX_Item_Pack_Installer.html` (any browser) and
 `MHXX_Item_Pack_Installer.3dsx` (Homebrew Launcher), are attached to the release; the HTML page is also in this repo.
+The two CIAs are attached to the release as separate downloads; they aren't inside the patches zip.
 
-The output is an **update**: title 0004000E00197100, version v4224, for the Japanese game 0004000000197100.
+Either CIA is an **update**: title 0004000E00197100, version v4224, for the Japanese game 0004000000197100.
 It replaces klark231's patch, or the other frame rate, if one is installed; you don't install both. Your save isn't
-touched. To change frame rate later, make and install the other one.
+touched. To change frame rate later, install the other one.
 
-## Applying the patch
+## Installing the ready-made CIA
 
-Before you start, the Japanese base game and Capcom's official update (title 0004000E00197100, v4.8.0, shown as
+Download one CIA from the release page: `MHXX_English_V3.1_fixup1_60fps.cia` runs at 60 fps like klark231's
+patch, `MHXX_English_V3.1_fixup1_30fps.cia` at 30 fps as Capcom shipped it. Only the 30 fps one has been tried on a
+real 3DS so far. Check its SHA-256 against the table above: in PowerShell run `Get-FileHash <file>`, or in cmd
+`certutil -hashfile <file> SHA256`. You need the Japanese base game; Capcom's update doesn't need to be installed,
+since this file is that update with the fixes in it, and it replaces the update if it's there. Install it with FBI on a 3DS, or File > Install
+CIA in Azahar/Citra. That's all; the patch steps below are only for building the same file yourself.
+
+## Applying the patch (optional, builds the same CIA)
+
+If you build it yourself instead, the Japanese base game and Capcom's official update (title 0004000E00197100, v4.8.0, shown as
 Ver. 1.4.0 in game) must already be installed on your 3DS, because the dump comes from the installed update.
 Extract the download first, and keep `apply_patches.bat`, `xdelta3.exe` and both `.xdelta` files together in the
 `patches` folder. The `.bat` is Windows only.
@@ -69,7 +79,7 @@ These have to be written into your save once. On a 3DS, put `MHXX_Item_Pack_Inst
 SD card's `/3ds/` folder, start it from the Homebrew Launcher and press A (it backs up your save
 first). On a PC or phone, open `MHXX_Item_Pack_Installer.html`, pick your save's `system` and
 `system_backup`, press Run and put the downloaded files back. Then claim them in game: Your House >
-Housekeeper > Downloadable Content > Claim Items. Full steps are in [INSTALL.txt](INSTALL.txt).
+Housekeeper > Downloadable Content > Claim Items. Full steps are in the item-pack part of [INSTALL.txt](INSTALL.txt).
 
 [TESTING.md](TESTING.md) says what has been checked.
 

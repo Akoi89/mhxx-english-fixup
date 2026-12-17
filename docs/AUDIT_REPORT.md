@@ -265,6 +265,6 @@ from the 60 fps one only in the frame-rate value (60.0 to 30.0). Checked in Azah
 - `official_v4.8.0_to_fixup1_60fps.xdelta` and `..._30fps.xdelta`: turn your own decrypted dump of the official
   update into `MHXX_English_V3.1_fixup1_60fps.cia` or `..._30fps.cia`, complete update CIAs that replace
   klark231's (same title ID 0004000E00197100 and version v4224). Install one; switching is installing the other.
-  The CIAs themselves are not distributed.
+  The two CIAs are also attached to the fix-up 1 release, ready to install.
 - `MHXX_Item_Pack_Installer.3dsx` (Homebrew Launcher) and `MHXX_Item_Pack_Installer.html` (browser): optional, write
   the 6 item packs into the save. See INSTALL.txt.

@@ -1,6 +1,6 @@
 # Monster Hunter XX English patch V3.1, fix-up 1
 
-A corrected build of klark231's English patch for the Japanese Monster Hunter Double Cross (3DS), "MHXXFinalPatchV3.1(NoCrossplay)", released as two xdelta patches for Capcom's official update v4.8.0, one per frame rate. The README says how to apply them. The English is klark231's port of Capcom's official Monster Hunter Generations Ultimate text; this build fixes problems found in it. The full account, with every count, is `docs/AUDIT_REPORT.md`.
+A corrected build of klark231's English patch for the Japanese Monster Hunter Double Cross (3DS), "MHXXFinalPatchV3.1(NoCrossplay)", released as a ready-to-install update CIA and as two xdelta patches for Capcom's official update v4.8.0, one per frame rate. The README says how to install it. The English is klark231's port of Capcom's official Monster Hunter Generations Ultimate text; this build fixes problems found in it. The full account, with every count, is `docs/AUDIT_REPORT.md`.
 
 ## What this build fixes
 
@@ -33,10 +33,11 @@ Tested in Azahar; the 30 fps build also boots and plays on an original 3DS. The 
 
 ## Files
 
+- `MHXX_English_V3.1_fixup1_60fps.cia` and `MHXX_English_V3.1_fixup1_30fps.cia`, the fixed update, ready to install (pick one)
 - `patches/official_v4.8.0_to_fixup1_60fps.xdelta` and `patches/official_v4.8.0_to_fixup1_30fps.xdelta`
 - `patches/apply_patches.bat` and `patches/xdelta3.exe` (3.2.0, Apache License 2.0, notice in `patches/XDELTA3-NOTICE.txt`)
 - `MHXX_Item_Pack_Installer.html` and `MHXX_Item_Pack_Installer.3dsx` (optional item packs)
-- `README.md` for the steps and hashes, `INSTALL.txt` for the same in plain text, `TESTING.md` for what has been checked, `docs/AUDIT_REPORT.md` for the full record
+- `README.md` for the steps and hashes, `INSTALL.txt` for the patch route in plain text, `TESTING.md` for what has been checked, `docs/AUDIT_REPORT.md` for the full record
 
 ## Credits
 
